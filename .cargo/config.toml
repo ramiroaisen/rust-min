@@ -26,7 +26,10 @@ rustflags = [
     "-C", "force-unwind-tables=no",
     "-C", "link-arg=-nostartfiles",
     "-C", "link-arg=-static",
-    "-C", "link-arg=-Wl,--entry=_start",
+    "-C", "link-arg=-T.cargo/min.x86_64.ld",
+    "-C", "link-arg=-Wl,-n",
+    "-C", "link-arg=-Wl,--no-rosegment",
     "-C", "link-arg=-Wl,--build-id=none",
     "-C", "link-arg=-Wl,--no-eh-frame-hdr",
+    "-C", "link-arg=-Wl,--no-dynamic-linker",
 ]

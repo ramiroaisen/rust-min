@@ -1,0 +1,32 @@
+[unstable]
+build-std = ["core", "compiler_builtins"]
+panic-immediate-abort = true
+
+[build]
+target = "x86_64-unknown-linux-gnu"
+
+[profile.release]
+opt-level = "z"            # 0 | 1 | 2 | 3 | "s" | "z"
+debug = false              # false | true | 0 | 1 | 2 | "none" | "limited" | "full" | "line-tables-only" | "line-directives-only"
+split-debuginfo = "off"    # "off" | "packed" | "unpacked"
+strip = true               # "none" | "debuginfo" | "symbols" | true | false
+debug-assertions = false
+overflow-checks = false
+lto = "fat"                # false | true | "fat" | "thin" | "off"
+panic = "immediate-abort"  # requires build-std; "unwind" | "abort" | "immediate-abort"
+incremental = false
+codegen-units = 1
+rpath = false
+
+[target.x86_64-unknown-linux-gnu]
+linker = ".cargo/linker-wrap.sh"
+rustflags = [
+    "-C", "relocation-model=static",
+    "-C", "target-cpu=native",
+    "-C", "force-unwind-tables=no",
+    "-C", "link-arg=-nostartfiles",
+    "-C", "link-arg=-static",
+    "-C", "link-arg=-Wl,--entry=_start",
+    "-C", "link-arg=-Wl,--build-id=none",
+    "-C", "link-arg=-Wl,--no-eh-frame-hdr",
+]
